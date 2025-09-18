@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core">
+
+    <h:head>
+        <title>View Rent Property Details</title>
+        <style>
+            /* CSS styles */
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+            }
+
+            h1 {
+                text-align: center;
+            }
+
+            h:panelGroup {
+                margin-bottom: 20px;
+            }
+
+            h:outputLabel {
+                font-weight: bold;
+            }
+
+            h:outputText {
+                margin-left: 10px;
+            }
+        </style>
+    </h:head>
+
+    <h:body>
+        <h1>The Rent Property of ID: #{backingBean.propertyId}</h1>
+
+        <h:panelGroup>
+            <h:outputLabel for="propertyId">Property ID:</h:outputLabel>
+            <h:outputText id="propertyId" value="#{backingBean.propertyId}" />
+
+            <h:outputLabel for="propertyType">Property Type:</h:outputLabel>
+            <h:outputText id="propertyType" value="#{backingBean.propertyType}" />
+
+            <h:outputLabel for="numberOfBedrooms">No. of Bedrooms:</h:outputLabel>
+            <h:outputText id="numberOfBedrooms" value="#{backingBean.numberOfBedrooms}" />
+
+            <h:outputLabel for="numberOfBathrooms">No. of Bathrooms:</h:outputLabel>
+            <h:outputText id="numberOfBathrooms" value="#{backingBean.numberOfBathrooms}" />
+
+            <h:outputLabel for="address">Address:</h:outputLabel>
+            <h:outputText id="address" value="#{backingBean.address}" />
+
+            <h:outputLabel for="weeklyRent">Weekly Rent:</h:outputLabel>
+            <h:outputText id="weeklyRent" value="#{backingBean.weeklyRent}" />
+
+            <h:outputLabel for="furnished">Furnished:</h:outputLabel>
+            <h:outputText id="furnished" value="#{backingBean.furnished}" />
+
+            <h:outputLabel for="propertyDescription">Property Description:</h:outputLabel>
+            <h:outputText id="propertyDescription" value="#{backingBean.propertyDescription}" />
+        </h:panelGroup>
+    </h:body>
+</html>

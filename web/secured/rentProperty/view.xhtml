@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://jakarta.ee/jsf/html">
+
+<h:head>
+    <title>The Rent Property of ID: #{rentPropertyBean.propertyId}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            background-color: #5D7B9D;
+            color: #FFFFFF;
+            padding: 10px;
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .property-details {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .property-details p {
+            margin-bottom: 10px;
+        }
+
+        .navigation a {
+            text-decoration: none;
+            color: blue;
+        }
+
+        .navigation a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <h1>The Rent Property of ID: #{rentPropertyBean.propertyId}</h1>
+
+    <div class="property-details">
+        <h:outputText value="Property Type: #{rentPropertyBean.propertyType}" escape="false"/>
+        <h:outputText value="No. of Bedrooms: #{rentPropertyBean.numberOfBedrooms}" escape="false"/>
+        <h:outputText value="No. of Bathrooms: #{rentPropertyBean.numberOfBathrooms}" escape="false"/>
+        <h:outputText value="Address: #{rentPropertyBean.address}" escape="false"/>
+        <h:outputText value="Weekly Rent: #{rentPropertyBean.weeklyRent} per week" escape="false"/>
+        <h:outputText value="Furnished: #{rentPropertyBean.furnished}" escape="false"/>
+        <h:outputText value="Property Description: #{rentPropertyBean.description}" escape="false"/>
+    </div>
+
+    <div class="navigation">
+        <h:commandLink action="#{rentPropertyBean.navigateToCreateRentProperty}" value="Create a new rent property" />
+        |
+        <h:commandLink action="#{rentPropertyBean.navigateToMainPage}" value="Main Page" />
+    </div>
+</h:body>
+</html>

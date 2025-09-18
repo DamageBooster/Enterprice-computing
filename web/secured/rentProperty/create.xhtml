@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+      
+<h:head>
+    <title>Rent Property Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            background-color: #5D7B9D;
+            color: #FFFFFF;
+            padding: 15px;
+            font-size: 22px;
+            text-align: center;
+            border-radius: 5px 5px 0 0;
+            margin: -20px -20px 20px -20px;
+        }
+        label {
+            font-size: 14px;
+            margin-top: 10px;
+            display: inline-block;
+            width: 150px;
+        }
+        input[type="text"], textarea {
+            padding: 8px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 300px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+        textarea {
+            width: 500px;
+            height: 100px;
+            resize: none;
+        }
+        input[type="submit"] {
+            padding: 10px 20px;
+            font-size: 14px;
+            background-color: #5D7B9D;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #4b6380;
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <div class="container">
+        <h1>Provide the Following Information to Rent Property</h1>
+
+        <h:form id="rentPropertyForm">
+            <h:outputLabel for="propertyType" value="Property Type:" />
+            <h:inputText id="propertyType" value="#{rentPropertyBean.propertyType}" required="true" /><br/>
+
+            <h:outputLabel for="numberOfBedrooms" value="No. of Bedrooms:" />
+            <h:inputText id="numberOfBedrooms" value="#{rentPropertyBean.numberOfBedrooms}" required="true" /><br/>
+
+            <h:outputLabel for="numberOfBathrooms" value="No. of Bathrooms:" />
+            <h:inputText id="numberOfBathrooms" value="#{rentPropertyBean.numberOfBathrooms}" required="true" /><br/>
+
+            <h:outputLabel for="description" value="Description:" />
+            <h:inputTextarea id="description" value="#{rentPropertyBean.description}" required="true" /><br/>
+
+            <h:outputLabel for="streetNumber" value="Street Number:" />
+            <h:inputText id="streetNumber" value="#{rentPropertyBean.streetNumber}" required="true" /><br/>
+
+            <h:outputLabel for="streetName" value="Street Name:" />
+            <h:inputText id="streetName" value="#{rentPropertyBean.streetName}" required="true" /><br/>
+
+            <h:outputLabel for="city" value="City:" />
+            <h:inputText id="city" value="#{rentPropertyBean.city}" required="true" /><br/>
+
+            <h:outputLabel for="postcode" value="Postcode:" />
+            <h:inputText id="postcode" value="#{rentPropertyBean.postcode}" required="true" /><br/>
+
+            <h:outputLabel for="country" value="Country:" />
+            <h:inputText id="country" value="#{rentPropertyBean.country}" required="true" /><br/>
+
+            <h:outputLabel for="weeklyRent" value="Weekly Rent:" />
+            <h:inputText id="weeklyRent" value="#{rentPropertyBean.weeklyRent}" required="true" /><br/>
+
+            <h:outputLabel for="furnished" value="Furnished:" />
+            <h:selectBooleanCheckbox id="furnished" value="#{rentPropertyBean.furnished}" /><br/>
+
+            <h:commandButton value="CREATE" action="#{rentPropertyBean.createRentProperty}" />
+        </h:form>
+    </div>
+</h:body>
+
+</html>

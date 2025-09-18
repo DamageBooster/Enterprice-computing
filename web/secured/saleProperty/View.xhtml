@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+       xmlns:f="jakarta.faces.core" >
+    <h:head>
+         <title>The Sale Property of ID: #{propertyBean.selectedProperty.id}</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 20px;
+                background-color: #f4f4f4;
+            }
+            .container {
+                width: 80%;
+                margin: 0 auto;
+                padding: 20px;
+                background-color: #ffffff;
+                border: 1px solid #cccccc;
+                border-radius: 5px;
+                box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+            }
+            h1 {
+                background-color: #5D7B9D;
+                color: #FFFFFF;
+                padding: 15px;
+                font-size: 22px;
+                text-align: center;
+                border-radius: 5px 5px 0 0;
+                margin: -20px -20px 20px -20px;
+            }
+            .property-details {
+                font-size: 16px;
+                margin-bottom: 20px;
+            }
+            .property-details label {
+                font-weight: bold;
+                display: inline-block;
+                width: 200px;
+            }
+            .link-row {
+                margin-top: 20px;
+            }
+            .link-row a {
+                font-size: 14px;
+                color: #0000FF;
+                text-decoration: underline;
+                margin-right: 15px;
+            }
+            .link-row a:hover {
+                color: #4b6380;
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <div class="container">
+            <h1>The Sale Property of ID: #{propertyBean.selectedProperty.id}</h1>
+
+            <div class="property-details">
+                <label>Property Type:</label> #{propertyBean.selectedProperty.propertyType} <br/>
+                <label>No. of Bedrooms:</label> #{propertyBean.selectedProperty.bedrooms} <br/>
+                <label>No. of Bathrooms:</label> #{propertyBean.selectedProperty.bathrooms} <br/>
+                <label>Address:</label> #{propertyBean.selectedProperty.streetNumber} #{propertyBean.selectedProperty.streetName}, #{propertyBean.selectedProperty.city}, #{propertyBean.selectedProperty.country} <br/>
+                <label>Sale Price:</label> #{propertyBean.selectedProperty.salePrice} <br/>
+                <label>Property Description:</label> #{propertyBean.selectedProperty.description} <br/>
+            </div>
+
+            <div class="link-row">
+                <h:link outcome="create.xhtml" value="Create a new sale property" />
+                <h:link outcome="list.xhtml" value="The list of sale properties" />
+                <h:link outcome="index.xhtml" value="Main Page" />
+            </div>
+        </div>
+    </h:body>
+</html>

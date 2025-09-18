@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"> <!-- Added the f namespace here -->
+    <h:head>
+        <title>Create a New Allocation</title>
+        <style>
+        /* CSS styles */
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+            }
+
+            h1 {
+                text-align: center;
+            }
+
+            label {
+                display: block;
+                margin-bottom: 5px;
+            }
+
+            select, button {
+                width: 100%;
+                padding: 5px;
+                margin-bottom: 10px;
+                border: 1px solid #ccc;
+            }
+
+            button {
+                padding: 10px;
+                background-color: #4CAF50;
+                color: white;
+                border: none;
+                cursor: pointer;
+            }
+        </style>
+    </h:head>
+    
+    <h:body>
+        <h1>Create a New Allocation</h1>
+
+        <h:form>
+            <!-- Property Manager selection -->
+            <label for="propertyManager">Property Manager:</label>
+            <h:selectOneMenu id="propertyManager" value="#{allocationBean.selectedManager}">
+                <f:selectItems value="#{allocationBean.propertyManagers}" var="manager" 
+                               itemLabel="#{manager.firstName} #{manager.lastName}" itemValue="#{manager.id}" />
+            </h:selectOneMenu>
+
+            <!-- Sale Property selection -->
+            <label for="saleProperty">Sale Property:</label>
+            <h:selectOneMenu id="saleProperty" value="#{allocationBean.selectedSaleProperty}">
+                <f:selectItems value="#{allocationBean.saleProperties}" var="property" 
+                               itemLabel="#{property.address}" itemValue="#{property.id}" />
+            </h:selectOneMenu>
+
+            <!-- Button for allocating sale property -->
+            <h:commandButton value="Allocate Sale Property" action="#{allocationBean.allocateSaleProperty}" />
+
+            <!-- Rent Property selection -->
+            <label for="rentProperty">Rent Property:</label>
+            <h:selectOneMenu id="rentProperty" value="#{allocationBean.selectedRentProperty}">
+                <f:selectItems value="#{allocationBean.rentProperties}" var="property" 
+                               itemLabel="#{property.address}" itemValue="#{property.id}" />
+            </h:selectOneMenu>
+
+            <!-- Button for allocating rent property -->
+            <h:commandButton value="Allocate Rent Property" action="#{allocationBean.allocateRentProperty}" />
+        </h:form>
+    </h:body>
+</html>

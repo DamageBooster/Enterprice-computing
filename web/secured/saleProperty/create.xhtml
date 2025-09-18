@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+    <h:head>
+         <title>Create a Sale Property</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 20px;
+                background-color: #f4f4f4;
+            }
+            .container {
+                width: 80%;
+                margin: 0 auto;
+                padding: 20px;
+                background-color: #ffffff;
+                border: 1px solid #cccccc;
+                border-radius: 5px;
+                box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+            }
+            h1 {
+                background-color: #5D7B9D;
+                color: #FFFFFF;
+                padding: 15px;
+                font-size: 22px;
+                text-align: center;
+                border-radius: 5px 5px 0 0;
+                margin: -20px -20px 20px -20px;
+            }
+            label {
+                font-size: 14px;
+                margin-top: 10px;
+                display: inline-block;
+                width: 150px;
+            }
+            input[type="text"], textarea {
+                padding: 8px;
+                font-size: 14px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                width: 300px;
+                margin-bottom: 15px;
+                box-sizing: border-box;
+            }
+            textarea {
+                width: 500px;
+                height: 100px;
+                resize: none;
+            }
+            input[type="submit"] {
+                padding: 10px 20px;
+                font-size: 14px;
+                background-color: #5D7B9D;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+            input[type="submit"]:hover {
+                background-color: #4b6380;
+            }
+            .link-row {
+                margin-top: 20px;
+            }
+            .link-row a {
+                font-size: 14px;
+                color: #0000FF;
+                text-decoration: underline;
+                margin-right: 15px;
+            }
+            .link-row a:hover {
+                color: #4b6380;
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <div class="container">
+            <h1>Provide the Following Information for a Sale Property</h1>
+            <h:form>
+                <label for="propertyType">Property Type:</label>
+                <h:inputText id="propertyType" value="#{propertyBean.propertyType}" /><br/>
+
+                <label for="bedrooms">No. of Bedrooms:</label>
+                <h:inputText id="bedrooms" value="#{propertyBean.bedrooms}" /><br/>
+
+                <label for="bathrooms">No. of Bathrooms:</label>
+                <h:inputText id="bathrooms" value="#{propertyBean.bathrooms}" /><br/>
+
+                <label for="description">Property Description:</label>
+                <h:inputTextarea id="description" value="#{propertyBean.description}" /><br/>
+
+                <label for="streetNumber">Street Number:</label>
+                <h:inputText id="streetNumber" value="#{propertyBean.streetNumber}" /><br/>
+
+                <label for="streetName">Street Name:</label>
+                <h:inputText id="streetName" value="#{propertyBean.streetName}" /><br/>
+
+                <label for="city">City:</label>
+                <h:inputText id="city" value="#{propertyBean.city}" /><br/>
+
+                <label for="postcode">Postcode:</label>
+                <h:inputText id="postcode" value="#{propertyBean.postcode}" /><br/>
+
+                <label for="country">Country:</label>
+                <h:inputText id="country" value="#{propertyBean.country}" /><br/>
+
+                <label for="salePrice">Sale Price:</label>
+                <h:inputText id="salePrice" value="#{propertyBean.salePrice}" /><br/>
+
+                <h:commandButton value="CREATE" action="#{propertyBean.createProperty}" />
+            </h:form>
+
+            <div class="link-row">
+                <h:link outcome="list.xhtml" value="The list of sale properties" />
+                <h:link outcome="dashboard.xhtml" value="Main Page" />
+            </div>
+        </div>
+    </h:body>
+</html>

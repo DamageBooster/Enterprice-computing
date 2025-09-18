@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<head>
+    <title>The Found Rent Property</title>
+    <style>
+        /* CSS styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        p {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<h:body>
+    <h1>The Found Rent Property of ID: #{propertyBean.propertyId}</h1>
+    <div>
+        <h:outputLabel for="propertyType" value="Property Type:" />
+        <h:outputText id="propertyType" value="#{propertyBean.propertyType}" />
+
+        <h:outputLabel for="numberOfBedrooms" value="No. of Bedrooms:" />
+        <h:outputText id="numberOfBedrooms" value="#{propertyBean.numberOfBedrooms}" />
+
+        <h:outputLabel for="numberOfBathrooms" value="No. of Bathrooms:" />
+        <h:outputText id="numberOfBathrooms" value="#{propertyBean.numberOfBathrooms}" />
+
+        <h:outputLabel for="address" value="Address:" />
+        <h:outputText id="address" value="#{propertyBean.address}" />
+
+        <h:outputLabel for="weeklyRent" value="Weekly Rent:" />
+        <h:outputText id="weeklyRent" value="#{propertyBean.weeklyRent}" />
+
+        <h:outputLabel for="furnished" value="Furnished:" />
+        <h:outputText id="furnished" value="#{propertyBean.furnished}" />
+
+        <h:outputLabel for="propertyDescription" value="Property Description:" />
+        <h:outputText id="propertyDescription" value="#{propertyBean.propertyDescription}" />
+    </div>
+</h:body>
+
+</html>

@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core">
+
+    <h:head>
+        <title>View Property Manager Details</title>
+        <style>
+            /* CSS styles */
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+            }
+
+            h1 {
+                text-align: center;
+            }
+
+            table {
+                border-collapse: collapse;
+                width: 100%;
+            }
+
+            th, td {
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align: left;
+            }
+
+            tr:nth-child(even) {
+                background-color: #f2f2f2;
+            }
+
+            th {
+                background-color: #4CAF50;
+                color: white;
+            }
+        </style>
+    </h:head>
+
+    <h:body>
+        <h1>View Property Manager Details</h1>
+        <div>
+            <h:outputLabel for="propertyManagerId" value="Property Manager ID:" />
+            <h:outputText id="propertyManagerId" value="#{propertyManagerBean.propertyManagerId}" />
+
+            <br/><br/>
+
+            <h:outputLabel for="firstName" value="First Name:" />
+            <h:outputText id="firstName" value="#{propertyManagerBean.firstName}" />
+
+            <br/><br/>
+
+            <h:outputLabel for="lastName" value="Last Name:" />
+            <h:outputText id="lastName" value="#{propertyManagerBean.lastName}" />
+
+            <br/><br/>
+
+            <h:outputLabel for="phone" value="Phone:" />
+            <h:outputText id="phone" value="#{propertyManagerBean.phone}" />
+
+            <br/><br/>
+
+            <h:outputLabel for="mobile" value="Mobile:" />
+            <h:outputText id="mobile" value="#{propertyManagerBean.mobile}" />
+
+            <br/><br/>
+
+            <h:outputLabel for="emailAddress" value="Email Address:" />
+            <h:outputText id="emailAddress" value="#{propertyManagerBean.emailAddress}" />
+        </div>
+    </h:body>
+</html>

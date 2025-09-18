@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core">
+
+    <h:head>
+        <title>Create a Property Manager</title>
+        <style>
+            /* CSS styles */
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+            }
+
+            h1 {
+                text-align: center;
+            }
+
+            label {
+                display: block;
+                margin-bottom: 5px;
+            }
+
+            input[type="text"] {
+                width: 100%;
+                padding: 5px;
+                border: 1px solid #ccc;
+            }
+
+            input[type="submit"] {
+                padding: 10px 20px;
+                background-color: #4CAF50;
+                color: white;
+                border: none;
+                cursor: pointer;
+            }
+
+            .error {
+                color: red;
+                margin-bottom: 10px;
+            }
+        </style>
+    </h:head>
+
+    <h:body>
+        <h1>Create a Property Manager</h1>
+
+        <h:form>
+            <h:panelGroup>
+                <h:outputText id="errorMessage" class="error" value="#{propertyManagerBean.errorMessage}" rendered="#{not empty propertyManagerBean.errorMessage}" />
+                
+                <h:outputLabel for="firstName">First Name:</h:outputLabel>
+                <h:inputText id="firstName" value="#{propertyManagerBean.firstName}" required="true" requiredMessage="First Name is required." />
+
+                <h:outputLabel for="lastName">Last Name:</h:outputLabel>
+                <h:inputText id="lastName" value="#{propertyManagerBean.lastName}" required="true" requiredMessage="Last Name is required." />
+
+                <h:outputLabel for="phone">Phone:</h:outputLabel>
+                <h:inputText id="phone" value="#{propertyManagerBean.phone}" required="true" requiredMessage="Phone is required." />
+
+                <h:outputLabel for="mobile">Mobile:</h:outputLabel>
+                <h:inputText id="mobile" value="#{propertyManagerBean.mobile}" required="true" requiredMessage="Mobile is required." />
+
+                <h:outputLabel for="emailAddress">Email Address:</h:outputLabel>
+                <h:inputText id="emailAddress" value="#{propertyManagerBean.emailAddress}" required="true" requiredMessage="Email Address is required." />
+
+                <h:commandButton value="CREATE" action="#{propertyManagerBean.createPropertyManager}" />
+            </h:panelGroup>
+        </h:form>
+    </h:body>
+</html>

@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html">
+    <h:head>
+        <title>Register Your Account</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 0;
+            }
+            h1 {
+                background-color: #5D7B9D;
+                color: #FFFFFF;
+                padding: 10px;
+                margin: 0;
+                font-size: 22px;
+            }
+            label {
+                font-size: 14px;
+                display: block; /* Ensures labels are displayed above the input fields */
+                margin-top: 10px;
+                margin-bottom: 5px;
+            }
+            input[type="text"], input[type="password"] {
+                padding: 5px;
+                font-size: 14px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                width: 250px;
+                margin-bottom: 15px;
+            }
+            input[type="submit"] {
+                padding: 7px 15px;
+                font-size: 14px;
+                background-color: #5D7B9D;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+            input[type="submit"]:hover {
+                background-color: #4b6380;
+            }
+            a {
+                font-size: 14px;
+                text-decoration: underline;
+                color: #0000FF;
+                margin-top: 20px;
+                display: inline-block;
+            }
+            .container {
+                padding: 20px;
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <h1>Register Your Account</h1>
+            <h:form>
+                <h:outputLabel value="Retrieve the Verification code from #{mailVerify.user.email} and enter below!"/>
+                <label for="verificationCode">Verification Code</label>
+                <h:inputText id="verificationCode" value="#{register.vcode}" /><br/>
+
+                <label for="firstName">First Name</label>
+                <h:inputText id="firstName" value="#{register.user.firstname}" /><br/>
+
+                <label for="lastName">Last Name</label>
+                <h:inputText id="lastName" value="#{register.user.lastname}" /><br/>
+
+                <label for="username">Username</label>
+                <h:inputText id="username" value="#{register.user.username}" /><br/>
+
+                <label for="password">Password</label>
+                <h:inputSecret id="password" value="#{register.user.password}" /><br/>
+
+                <label for="verifyPassword">Password (verify)</label>
+                <h:inputSecret id="verifyPassword" value="#{register.vpassword}" /><br/>
+
+                <h:commandButton value="Create" action="#{register.createAccount()}" />
+            </h:form>
+            
+            <br/>
+            <a href="index.xhtml">Welcome Page</a>
+    </h:body>
+</html>

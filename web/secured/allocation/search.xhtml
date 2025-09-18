@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core">
+
+    <h:head>
+        <title>Search an Allocation</title>
+        <style>
+            /* CSS styles */
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+            }
+
+            h1 {
+                text-align: center;
+            }
+
+            label {
+                display: block;
+                margin-bottom: 5px;
+            }
+
+            input[type="text"] {
+                width: 100%;
+                padding: 5px;
+                border: 1px solid #ccc;
+                margin-bottom: 10px;
+            }
+
+            input[type="submit"] {
+                padding: 10px 20px;
+                background-color: #4CAF50;
+                color: white;
+                border: none;
+                cursor: pointer;
+            }
+
+            table {
+                border-collapse: collapse;
+                width: 100%;
+                margin-top: 20px;
+            }
+
+            th, td {
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align: left;
+            }
+
+            tr:nth-child(even) {
+                background-color: #f2f2f2;
+            }
+
+            th {
+                background-color: #4CAF50;
+                color: white;
+            }
+        </style>
+    </h:head>
+
+    <h:body>
+        <h1>Search an Allocation</h1>
+
+        <!-- Search Form -->
+        <h:form>
+            <label for="allocationId">Allocation ID:</label>
+            <h:inputText id="allocationId" value="#{allocationBean.allocationId}" placeholder="Enter Allocation ID" />
+            <h:commandButton value="SEARCH" action="#{allocationBean.searchAllocations()}" />
+        </h:form>
+
+        <h2>The List of Allocations</h2>
+
+        <!-- Table for displaying allocations -->
+        <h:form>
+            <h:dataTable value="#{allocationBean.filteredAllocations}" var="allocation" border="1">
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    #{allocation.id}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Property Manager</f:facet>
+                    #{allocation.propertyManager.firstName} #{allocation.propertyManager.lastName}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Property</f:facet>
+                    #{allocation.property.address}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Time Created</f:facet>
+                    #{allocation.timeCreated}
+                </h:column>
+            </h:dataTable>
+        </h:form>
+    </h:body>
+</html>

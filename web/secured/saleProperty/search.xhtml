@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+    <h:head>
+        <title>Search a Sale Property</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 20px;
+                background-color: #f4f4f4;
+            }
+            .container {
+                width: 80%;
+                margin: 0 auto;
+                padding: 20px;
+                background-color: #ffffff;
+                border: 1px solid #cccccc;
+                border-radius: 5px;
+                box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+            }
+            h1 {
+                background-color: #5D7B9D;
+                color: #FFFFFF;
+                padding: 15px;
+                font-size: 22px;
+                text-align: center;
+                border-radius: 5px 5px 0 0;
+                margin: -20px -20px 20px -20px;
+            }
+            label {
+                font-size: 14px;
+                margin-top: 10px;
+                display: inline-block;
+                width: 100px;
+            }
+            input[type="text"] {
+                padding: 8px;
+                font-size: 14px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                width: 200px;
+                margin-bottom: 15px;
+                box-sizing: border-box;
+            }
+            input[type="submit"] {
+                padding: 10px 20px;
+                font-size: 14px;
+                background-color: #5D7B9D;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+            input[type="submit"]:hover {
+                background-color: #4b6380;
+            }
+            .link-row {
+                margin-top: 20px;
+            }
+            .link-row a {
+                font-size: 14px;
+                color: #0000FF;
+                text-decoration: underline;
+                margin-right: 15px;
+            }
+            .link-row a:hover {
+                color: #4b6380;
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <div class="container">
+            <h1>Search a Sale Property</h1>
+            <h:form>
+                <label for="propertyId">Property ID:</label>
+                <h:inputText id="propertyId" value="#{propertyBean.searchId}" />
+                <h:commandButton value="SEARCH" action="#{propertyBean.searchProperty}" />
+            </h:form>
+
+            <div class="link-row">
+                <h:link outcome="list.xhtml" value="The list of sale properties" />
+                <h:link outcome="index.xhtml" value="Main Page" />
+            </div>
+        </div>
+    </h:body>
+</html>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://xmlns.jcp.org/jsf/html">
+    <h:head>
+        <title>Real Estate Property E-Business System</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 0;
+                background-color: #f4f4f4;
+            }
+            .container {
+                width: 80%;
+                margin: 20px auto;
+                padding: 20px;
+                background-color: #ffffff;
+                border: 1px solid #cccccc;
+                border-radius: 5px;
+                box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+            }
+            h1 {
+                background-color: #5D7B9D;
+                color: #FFFFFF;
+                padding: 15px;
+                font-size: 22px;
+                text-align: center;
+                border-radius: 5px 5px 0 0;
+                margin: -20px -20px 20px -20px;
+            }
+            h2 {
+                color: #333333;
+                font-size: 18px;
+                border-bottom: 1px solid #cccccc;
+                padding-bottom: 5px;
+                margin-top: 20px;
+            }
+            .link-row {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 15px;
+            }
+            a {
+                font-size: 14px;
+                color: #0000FF;
+                text-decoration: underline;
+                margin-bottom: 5px;
+            }
+            a:hover {
+                color: #4b6380;
+            }
+            .section {
+                margin-bottom: 30px;
+            }
+            .logout {
+                text-align: right;
+                margin-top: 20px;
+            }
+        </style>
+    </h:head>
+    <h:body>
+         <div class="container">
+            <h1>Real Estate Property E-Business System</h1>
+
+           
+                <h2>Property Management</h2>
+                <div class="link-row">
+                    <a href="saleProperty/create.faces">Create a sale property</a>
+                    <a href="saleProperty/list.faces">List all sale properties</a>
+                    <a href="saleProperty/search.faces">Search a sale property</a>
+                </div>
+                <div class="link-row">
+                    <a href="rentProperty/create.faces">Create a rent property</a>
+                    <a href="rentProperty/list.faces">List all rent properties</a>
+                    <a href="rentProperty/search.faces">Search a rent property</a>
+                </div>
+         
+
+         
+                <h2>Property Manager</h2>
+                <a href="propertyManager/create.faces">Create a property manager</a>
+                <a href="propertyManager/list.faces">List all property managers</a>
+                <a href="propertyManager/search.faces">Search a property manager</a>
+           
+
+           
+                <h2>Allocation Management</h2>
+                <a href="allocation/create.faces">Create an allocation</a>
+                <a href="allocation/list.faces">List all allocations</a>
+                <a href="allocation/search.faces">Search an allocation</a>
+           
+
+         
+                <a href="login.faces">Logout</a>
+           
+        </div>
+    </h:body>
+</html>

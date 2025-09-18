@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html">
+    <h:head>
+        <title>Email Verification</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+            }
+            h1 {
+                background-color: #5D7B9D;
+                color: #FFFFFF;
+                padding: 10px;
+            }
+            label {
+                font-size: 14px;
+                margin-right: 10px;
+                display: inline-block;
+                width: 100px;
+            }
+            input[type="text"] {
+                padding: 5px;
+                font-size: 14px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                width: 250px;
+                margin-bottom: 10px;
+            }
+            input[type="submit"] {
+                padding: 7px 15px;
+                font-size: 14px;
+                background-color: #5D7B9D;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+            input[type="submit"]:hover {
+                background-color: #4b6380;
+            }
+            a {
+                font-size: 14px;
+                text-decoration: underline;
+                color: #0000FF;
+                margin-top: 20px;
+                display: inline-block;
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <h1>Verify Your Email</h1>
+
+         <h:form>
+            <label for="email">Email Address</label>
+            <h:inputText id="email" value="#{mailVerify.user.email}" /><br/>
+            <h:commandButton value="Create Verification Code" action="#{mailVerify.createVerificationCode()}" />
+        </h:form>
+        <br/>
+        <a href="index.faces">Welcome Page</a>
+    </h:body>
+</html>
